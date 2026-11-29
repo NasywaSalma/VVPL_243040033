@@ -17,9 +17,13 @@ export async function submitEnrollment(
   const previous = await ports.idempotency.find(scope, idempotencyKey);
 
   if (previous) {
-    if (previous.fingerprint !== fingerprint) {
-      return { code: "IDEMPOTENCY_CONFLICT" };
-    }
+    // MUTASI: pemeriksaan fingerprint dinonaktifkan
+    /*if (false) {
+    return { code: "IDEMPOTENCY_CONFLICT" };
+    }*/
+   if (previous.fingerprint !== fingerprint) {
+  return { code: "IDEMPOTENCY_CONFLICT" };
+}
     return previous.result;
   }
 
